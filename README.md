@@ -1,2 +1,2 @@
 # complexemergencemodel.systems
-https://maxramsahoye.github.io/complexemergencemodel.systems/
+https://maxramsahoye.github.io/complexemergence.systems/
