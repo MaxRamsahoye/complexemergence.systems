@@ -63,6 +63,7 @@ M.append(dict(
     ['Mesostructure <span>Collective Agency</span>', 'Firms and states as the principal players &ndash; yet coalitions, treaties and standards can escape the trap', 'Labs, firms and defence establishments favour speed over safety; regulators lag behind', 'Organisations siloed by design, solving their problem by exporting its costs'],
     ['Macrostructure <span>Historical Process</span>', 'A selection process: cooperators are outcompeted, ratcheting rivalry into institutions', 'Acceleration as history&rsquo;s long-run signature; the gap with institutional change widening', 'Layered fixes accumulate into complexity, with diminishing returns (Tainter)'],
     ['Infrastructure <span>Tech Stack</span>', 'Raises the stakes and speed of rivalry &ndash; but verification and transparency tools can enforce cooperation', 'Compounding compute, near-free replication and AI accelerating research itself', 'Technologies built for specified functions, their side effects outside the brief; tech fixing tech'],
+    ['Infostructure <span>Information Technology</span>', 'Platforms race for attention and data, and states and labs for computation; network effects make each race winner-take-all', 'Software, data and models copied at near-zero cost and spread across global networks; information technology accelerating its own development', 'Optimisation against what can be measured &ndash; clicks, engagement, benchmarks &ndash; while what is not measured is left out'],
     ['Interstructure <span>Political Economy</span>', 'Markets, sovereign states and growth imperatives write the payoff matrix; unpriced externalities make defection cheap', 'Capital, intellectual property and state investment reward acceleration; regulation slow and captured', 'Markets price only what is traded; single metrics &ndash; GDP, shareholder value &ndash; institutionalise the isolated view'],
     ['Superstructure <span>Cultural Psychology</span>', 'Defines what counts as winning and supplies us-and-them narratives &ndash; or shared norms that underwrite cooperation (Ostrom)', 'Narratives of progress and disruption legitimise speed; sense-making lags', 'The analytic paradigm of modernity: problems broken into parts, each to an expert'],
     ['Substructure <span>Evolutionary Psychology</span>', 'Status competition, in-group loyalty, short-term discounting &ndash; alongside reciprocity and norm enforcement', 'Evolved for local, linear worlds: we intuit exponential growth and distant risks poorly', 'Cognition tuned to immediate, local threats; a preference for simple causes and single culprits'],
@@ -76,7 +77,7 @@ M.append(dict(
 
 def thumb(i):
     # a small matrix: a header row and column in violet, cells in tints
-    rows, cols = [(6, 6), (8, 6), (8, 4)][i]
+    rows, cols = [(6, 6), (8, 6), (9, 4)][i]
     W, H, x0, y0 = 220, 140, 40, 20
     cw, ch = W / cols, H / rows
     out = ''
@@ -724,9 +725,13 @@ script = '''<script>
         var th = tr.querySelector('th'), span = th.querySelector('span');
         return { name: span ? span.textContent : th.textContent, structure: th.firstChild.textContent.trim() };
       });
-      var GX = 600, GY = 92, GW = 460, GH = 112, CY = 400, CW = 150, CH = 118;
-      var XS = [105, 267, 429, 625, 787, 949, 1111];
-      var GROUPS = [['Scales of Agency', 0, 3], ['Civilisational Structures', 3, 7]];
+      var GX = 600, GY = 92, GW = 460, GH = 112, CY = 400, CH = 118;
+      // (the cards spread evenly across the width, the scales of agency and
+      // the structures a little apart)
+      var N = parts.length, GAP = 12, SPLIT = 40, CW = Math.min(150, (1180 - GAP * (N - 2) - SPLIT) / N);
+      var X0 = (1200 - (N * CW + GAP * (N - 2) + SPLIT)) / 2;
+      var XS = parts.map(function (pt, i) { return X0 + CW / 2 + i * (CW + GAP) + (i >= 3 ? SPLIT - GAP : 0); });
+      var GROUPS = [['Scales of Agency', 0, 3], ['Civilisational Structures', 3, N]];
       var gen = 0, picks = [];
       tabs.innerHTML = heads.map(function (h, i) { return '<button class="mx-dg-tab" type="button" data-gen="' + i + '">' + esc(h) + '</button>'; }).join('');
       function draw() {
