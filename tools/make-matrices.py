@@ -31,7 +31,7 @@ M.append(dict(
      'None: each &lsquo;equally fundamental, irreducible to the others&rsquo;', 'Cultural materialism set in the four quadrants, adding the physiologic structure (bodies and brains)',
      'Culture and biology assigned to the interior, though both exist at population level; the quadrants do not neatly map onto the structures'],
     ['The Complex Emergence Model', 'This article',
-     '<b>11</b> &ndash; Micro-, meso-, macro-, meta-, infra-, inter-, super-, sub-, bio-, eco- and cosmostructure',
+     '<b>12</b> &ndash; Micro-, meso-, macro-, meta-, infra-, info-, inter-, super-, sub-, bio-, eco- and cosmostructure',
      'None: problems co-produced across every structure and scale of human agency', 'A stack of structures, with system dynamics (metastructure) and developmental process (macrostructure) running through all',
      '&mdash;'],
   ]))
