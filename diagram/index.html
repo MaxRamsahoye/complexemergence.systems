@@ -3384,6 +3384,15 @@
       line-height: 1;
     }
 
+    /* each quadrant's way of knowing, beneath its pronoun */
+    .quad-ep {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+    }
+
     .quad-name {
       display: block;
       font-family: var(--sans);
@@ -4149,7 +4158,7 @@
     </section>
 
     <section class="integral-view" aria-label="Integral Model: Four Quadrants">
-    <div class="model-save-row"><a class="model-save" href="../assets/downloads/four-quadrants.png?v=5101ced6" download="Integral Model - Four Quadrants.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/><g class="arrow"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/></g></svg><span>Download diagram</span></a></div>
+    <div class="model-save-row"><a class="model-save" href="../assets/downloads/four-quadrants.png?v=2a46cb7b" download="Integral Model - Four Quadrants.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/><g class="arrow"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/></g></svg><span>Download diagram</span></a></div>
       <div class="quad-layout">
         <div class="quad-fig" role="figure" aria-label="The four quadrants: interior and exterior, individual and collective">
           <div class="quad-cols" aria-hidden="true"><span>Interior</span><span>Exterior</span></div>
@@ -4334,7 +4343,7 @@
         },
         integral: {
           title: 'Integral Model: Four Quadrants',
-          desc: 'Wilber&rsquo;s four-quadrant map holds that every whole has an interior and an exterior, and exists both as an individual and as part of a collective. The four views that result &ndash; intentional, behavioural, cultural and social &ndash; arise together, and none can be reduced to the others: a change in any one is reflected in all four.'
+          desc: 'Wilber&rsquo;s four-quadrant map holds that every whole has an interior and an exterior, and exists both as an individual and as part of a collective. The four views that result &ndash; intentional, behavioural, cultural and structural &ndash; arise together, and none can be reduced to the others: a change in any one is reflected in all four.'
         },
         marx: {
           title: 'Classical Marxism: Base-Superstructure',
@@ -5109,10 +5118,10 @@
 
       // Integral Model: the four quadrants, upper left to lower right
       var QUADRANTS = [
-        { q: 'ul', pron: 'I', name: 'Intentional', pos: 'Upper Left', aka: 'Individual Interior', def: 'The inner life of the individual: thoughts, feelings, intentions, sensations and states of consciousness &ndash; what it is like to be someone, known from the inside through introspection and interpretation.' },
-        { q: 'ur', pron: 'It', name: 'Behavioural', pos: 'Upper Right', aka: 'Individual Exterior', def: 'The individual seen from outside: the body, the brain and observable behaviour &ndash; what can be measured and described objectively, as by biology, neuroscience and behavioural science.' },
-        { q: 'll', pron: 'We', name: 'Cultural', pos: 'Lower Left', aka: 'Collective Interior', def: 'The shared inner life of a group: its meanings, values, worldviews, language and norms &ndash; the intersubjective background against which its members understand themselves and one another.' },
-        { q: 'lr', pron: 'Its', name: 'Social', pos: 'Lower Right', aka: 'Collective Exterior', def: 'The collective seen from outside: social systems and institutions, technologies, economies and the built and natural environment &ndash; the structures and flows that can be observed and mapped.' }
+        { q: 'ul', pron: 'I', ep: 'Subjective', name: 'Intentional', pos: 'Upper Left', aka: 'Individual Interior', def: 'The inner life of the individual: thoughts, feelings, intentions, sensations and states of consciousness &ndash; what it is like to be someone, known from the inside through introspection and interpretation.' },
+        { q: 'ur', pron: 'It', ep: 'Objective', name: 'Behavioural', pos: 'Upper Right', aka: 'Individual Exterior', def: 'The individual seen from outside: the body, the brain and observable behaviour &ndash; what can be measured and described objectively, as by biology, neuroscience and behavioural science.' },
+        { q: 'll', pron: 'We', ep: 'Intersubjective', name: 'Cultural', pos: 'Lower Left', aka: 'Collective Interior', def: 'The shared inner life of a group: its meanings, values, worldviews, language and norms &ndash; the intersubjective background against which its members understand themselves and one another.' },
+        { q: 'lr', pron: 'Its', ep: 'Interobjective', name: 'Structural', pos: 'Lower Right', aka: 'Collective Exterior', def: 'The collective seen from outside: social systems and institutions, technologies, economies and the built and natural environment &ndash; the structures and flows that can be observed and mapped.' }
       ];
       var integralBuilt = false;
       function buildIntegral() {
@@ -5129,17 +5138,17 @@
           c.type = 'button';
           c.className = 'quad-cell';
           c.dataset.q = Q.q;
-          c.innerHTML = '<span class="quad-pron">' + Q.pron + '</span><span><span class="quad-name">' + Q.name + '</span><span class="quad-pos">' + Q.pos + '</span></span>';
-          c.setAttribute('aria-label', Q.pos + ': ' + Q.name);
+          c.innerHTML = '<span><span class="quad-pron">' + Q.pron + '</span><span class="quad-ep">' + Q.ep + '</span></span><span><span class="quad-name">' + Q.name + '</span><span class="quad-pos">' + Q.pos + '</span></span>';
+          c.setAttribute('aria-label', Q.pos + ': ' + Q.name + ', ' + Q.ep);
           grid.appendChild(c);
           cells.push(c);
           var li = document.createElement('li');
-          li.innerHTML = '<button type="button"><span class="st-name">' + Q.name + '</span><span class="st-date">' + Q.pos + ' &middot; ' + Q.pron + '</span></button>';
+          li.innerHTML = '<button type="button"><span class="st-name">' + Q.name + '</span><span class="st-date">' + Q.pos + ' &middot; ' + Q.pron + ' &middot; ' + Q.ep + '</span></button>';
           menu.appendChild(li);
           items.push(li);
           var det = document.createElement('div');
           det.className = 'st-detail';
-          det.innerHTML = '<p class="st-detail-name st-detail-name-only">' + Q.name + '<span class="name-sep">:</span> ' + Q.aka + '</p><p class="st-detail-def">' + Q.def + '</p>';
+          det.innerHTML = '<p class="st-detail-name st-detail-name-only">' + Q.name + '<span class="name-sep">:</span> ' + Q.aka + ' &middot; ' + Q.ep + '</p><p class="st-detail-def">' + Q.def + '</p>';
           panel.appendChild(det);
           details.push(det);
           [c, li].forEach(function (el) {
